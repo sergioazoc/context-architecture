@@ -149,7 +149,7 @@ no domain import graph to police, so the manifesto's import-rule mechanism for 0
 Lighthouse 100 and accessibility are quality targets verified with tooling, not yet bound to a CI
 check.
 
-- `tests/submissions.test.ts` checks private form writes.
+- `tests/submissions.test.ts` checks private writes and mail notifications.
 
 ## Commands
 

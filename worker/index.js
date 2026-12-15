@@ -15,6 +15,7 @@ function parse(body) {
   const website = get('website')
   const example = get('example')
   if (!company || company.length > 120 || !example || example.length > 1500) return
+  if (/[\r\n]/.test(company) || /[\r\n]/.test(website)) return
   if (website.length > 500 || !URL.canParse(website)) return
   const url = new URL(website)
   if (url.protocol !== 'https:' || url.username || url.password) return
@@ -45,8 +46,38 @@ async function readBody(request) {
   return text + decoder.decode()
 }
 
+// The recipient is a Worker secret. Keep form input out of mail headers and logs.
+async function notify(env, [, email, locale, company, website, example]) {
+  if (!env.ADOPTION_RECIPIENT) {
+    console.error('Missing ADOPTION_RECIPIENT. Review submissions in D1.')
+    return
+  }
+  const message = {
+    to: env.ADOPTION_RECIPIENT,
+    from: { name: 'Context Architecture', email: 'adopcion@mail.context-architecture.dev' },
+    subject: 'Context Architecture | Nuevo caso de adopción',
+    text: [
+      'Caso pendiente de revisión. Confirma los datos con el equipo antes de publicarlos.',
+      '',
+      'Empresa: ' + company,
+      'Sitio: ' + website,
+      'Contacto: ' + email,
+      'Idioma del formulario: ' + locale,
+      '',
+      '¿Qué cambió en el repositorio?',
+      ...example.split(/\r?\n/).map((line) => '> ' + line),
+    ].join('\n'),
+  }
+  try {
+    await env.EMAIL.send(message)
+    console.info('Adoption notification accepted by Cloudflare.')
+  } catch {
+    console.error('Adoption notification failed. Review submissions in D1.')
+  }
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url)
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request)
     const es = url.searchParams.get('lang') === 'es'
@@ -67,12 +98,13 @@ export default {
       if (body === undefined) return reply(413, es)
       const row = parse(body)
       if (!row) return reply(400, es)
-      await env.DB.batch([
+      const [, insert] = await env.DB.batch([
         env.DB.prepare(schema),
         env.DB.prepare(
           'INSERT INTO submissions (kind,email,locale,company,website,example) VALUES (?,?,?,?,?,?) ON CONFLICT DO NOTHING',
         ).bind(...row),
       ])
+      if (insert.meta.changes === 1) ctx.waitUntil(notify(env, row))
       return reply(200, es)
     } catch {
       return reply(503, es)
