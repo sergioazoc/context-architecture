@@ -26,7 +26,7 @@ Register reference points: c4model.com, micro-frontends.org.
   the agent view both derive from the same `.md` file. Never duplicate copy into a component.
 - **The principle set is the author's IP** (nine principles). Build them as written; do not invent
   new principles or alter the methodology.
-- **Prerendered and verifiable.** Fully SSG; the content reads with no JavaScript. The schema.org
+- **Prerendered and verifiable.** Fully SSG; pages read without JavaScript. The schema.org
   graph (`DefinedTerm`, `Person` with `sameAs`, `TechArticle`) is the floor, bound in
   `tests/structured-data.test.ts`. Lighthouse 100 across the board and accessibility are quality
   targets checked by hand with tooling (Lighthouse, axe) before a visual change, not rules bound in
@@ -116,9 +116,9 @@ fails when it stops being true:
 - `tests/canonical-definition.test.ts`: the one citable definition (in `app/site-definition.ts`) is
   carried verbatim by the frontmatter, the glossary, the site and llms descriptions, and the README,
   and the prerendered HTML never ships a divergent wording (citability, the GEO outcome).
-- `tests/geo-surface.test.ts`: the agent-facing artifacts declare a charset in `public/_headers`, the
-  `public/_redirects` sitemap redirect points at the index, and the built `robots.txt` states the
-  content signals (search, ai-input, ai-train) and blocks nothing (citability / crawlability).
+- `tests/geo-surface.test.ts`: checks charsets in `public/_headers`, the sitemap index redirect in
+  `public/_redirects`, the three content signals and open crawling in `robots.txt`, and each localized
+  page's Open Graph metadata against its 1200 x 630 PNG.
 - `tests/skill-version.test.ts`: the distributable skill's published version (in
   `.claude-plugin/marketplace.json` and the `SKILL.md` frontmatter) is pinned to a hash of `SKILL.md`,
   so changing the skill without bumping the version fails the test. Existing plugin installs detect an
@@ -148,6 +148,8 @@ structure, named boundaries) hold here by discipline plus the parity and doc tes
 no domain import graph to police, so the manifesto's import-rule mechanism for 03 does not apply.
 Lighthouse 100 and accessibility are quality targets verified with tooling, not yet bound to a CI
 check.
+
+- `tests/submissions.test.ts` checks private form writes.
 
 ## Commands
 

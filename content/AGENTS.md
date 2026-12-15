@@ -12,6 +12,7 @@ content/
   en/guide.md         # how to apply it (greenfield and brownfield)
   en/glossary.md      # the term and the adjacent terms, defined
   en/skill.md         # the skill page (per-tool install)
+  en/adoption.md      # company submission instructions
   es/...              # Spanish mirror, same files, faithful translation
 ```
 

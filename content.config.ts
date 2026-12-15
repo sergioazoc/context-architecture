@@ -11,6 +11,7 @@ const docSchema = z.object({
   attribution: z.string().optional(),
   // Short eyebrow label above the hero title.
   eyebrow: z.string().optional(),
+  headline: z.string().optional(),
 })
 
 export default defineContentConfig({

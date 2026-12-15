@@ -4,7 +4,7 @@ export default defineAppConfig({
   // only pick the scale names Nuxt UI generates utilities from.
   ui: {
     colors: {
-      primary: 'green',
+      primary: 'slate',
       neutral: 'neutral',
     },
 
@@ -63,7 +63,7 @@ export default defineAppConfig({
       table: {
         slots: {
           root: 'relative my-6 overflow-x-auto',
-          base: 'w-full text-sm border-collapse',
+          base: 'w-full text-sm border-collapse max-sm:wrap-anywhere',
         },
       },
       th: {

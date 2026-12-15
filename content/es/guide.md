@@ -20,7 +20,7 @@ Los docs dejaron de calzar con el código. Los nombres de las carpetas te dicen 
 cosa, no qué hace la cosa. Pásaselo a un lector sin memoria, alguien en su primer día o un agente
 arrancado en frío, y pídele un cambio: no puede saber qué significa nada, dónde va el cambio, ni cuál
 de dos patrones que conviven es el actual. Nadie lo diseñó para que se pudiera leer. Salta a
-[reordenar un repo que creció](#path-b-reordenar-un-repo-que-crecio).
+[reordenar un repo que creció](#path-b-reordenar-un-repo-que-creció).
 
 Ambos caminos convergen en el mismo estado final y el mismo loop. La diferencia es solo el punto de
 partida y el costo. Nacer legible es más barato, pagas a medida que avanzas. Reordenar es más caro,

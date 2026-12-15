@@ -25,3 +25,4 @@ logs
 
 # Local screenshots (scratch)
 .screenshots
+.wrangler/

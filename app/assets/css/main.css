@@ -15,11 +15,19 @@
    in ui.prose / ui.* config), never from hand-written component classes.
    =========================================================================== */
 
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('/fonts/schibsted-grotesk-latin.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
 @theme {
+  --font-display: 'Schibsted Grotesk', ui-sans-serif, sans-serif;
   /* Typography carries the personality. Serif for reading, mono for
      structure. Both families are downloaded & self-hosted by @nuxt/fonts. */
-  --font-sans: 'IBM Plex Serif', ui-serif, Georgia, serif;
-  --font-serif: 'IBM Plex Serif', ui-serif, Georgia, serif;
+  --font-sans: 'IBM Plex Serif', ui-serif, serif;
+  --font-serif: 'IBM Plex Serif', ui-serif, serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Modular type scale (~1.25). */
@@ -39,8 +47,8 @@
   --ca-ink: #1a1c1e;
   --ca-ink-soft: #4a4f54;
   --ca-rule: #e2e4e3;
-  --ca-accent: #355e52; /* desaturated forest green, links + signature only */
-  --ca-accent-ink: #224138;
+  --ca-accent: #3c586f; /* Steel, links and signature only */
+  --ca-accent-ink: #293f52;
 
   --ca-radius: 2px;
   --ca-measure: 70ch; /* reading column width */
@@ -77,8 +85,8 @@
   --ca-ink: #eceeed;
   --ca-ink-soft: #9aa0a0;
   --ca-rule: #2a2e30;
-  --ca-accent: #6fa292; /* lighter for AA contrast on dark */
-  --ca-accent-ink: #8fbcad;
+  --ca-accent: #779ab8; /* lighter for AA contrast on dark */
+  --ca-accent-ink: #a8c3dd;
   --ca-code-bg: #1e2123;
 
   --ui-bg: var(--ca-paper);

@@ -162,6 +162,7 @@ export default defineNuxtConfig({
     strategy: 'prefix_except_default',
     // In SSG, automatic language redirection is unreliable, so it is disabled.
     detectBrowserLanguage: false,
+    experimental: { preserveScrollOnLocaleSwitch: true },
     // Localized route slugs: the Spanish mirror reads in Spanish (e.g. /es/comparacion),
     // not the English slug under a /es prefix. Paths are declared here without the locale
     // prefix; the module prepends it per `strategy`. The content path (the .md file at
@@ -182,7 +183,7 @@ export default defineNuxtConfig({
   ogImage: {
     // The @nuxt/fonts families (IBM Plex Serif + Mono) are included in the OG
     // renderer on their own, so the image uses them with no extra config.
-    // The renderer is NOT configured here: nuxt-og-image v6 derives it from the
+    // The renderer is NOT configured here: nuxt-og-image v7 derives it from the
     // component file suffix. `app/components/OgImage/NuxtSeo.takumi.vue` selects
     // Takumi (Rust to PNG directly, no SVG step; @takumi-rs/core at
     // build/prerender, @takumi-rs/wasm on edge). `renderer` is excluded from
@@ -201,6 +202,9 @@ export default defineNuxtConfig({
       lastmod: BUILD_DATE,
     },
   },
+
+  // Fail generation on broken internal links, including same-page anchors.
+  linkChecker: { failOnError: true },
 
   // --- nuxt-llms (dogfooding visible: /llms.txt) --------------------------
   llms: {

@@ -1,5 +1,5 @@
 overrides:
-  vite: 8.4.0
+  vite: 8.4.3
 
 allowBuilds:
   '@parcel/watcher': true
@@ -15,6 +15,45 @@ allowBuilds:
 # empty on 2026-09-15 after the dependency bump; add a version here only while it
 # is freshly published and needed before the delay elapses, then let it lapse.
 minimumReleaseAgeExclude:
-  # 5.5.2 throws `__VUE_OPTIONS_API__ is not defined` during SSR prerender
-  # (vuejs/router#2964); 5.5.3 sets the global in its Node entry.
-  - vue-router@5.5.3
+  - '@nuxt/scripts@1.4.0'
+  - oxfmt@0.83.0
+  - oxlint@1.98.0
+  - vite@8.4.3
+  - '@oxfmt/binding-android-arm-eabi@0.83.0'
+  - '@oxfmt/binding-android-arm64@0.83.0'
+  - '@oxfmt/binding-darwin-arm64@0.83.0'
+  - '@oxfmt/binding-darwin-x64@0.83.0'
+  - '@oxfmt/binding-freebsd-x64@0.83.0'
+  - '@oxfmt/binding-linux-arm-gnueabihf@0.83.0'
+  - '@oxfmt/binding-linux-arm-musleabihf@0.83.0'
+  - '@oxfmt/binding-linux-arm64-gnu@0.83.0'
+  - '@oxfmt/binding-linux-arm64-musl@0.83.0'
+  - '@oxfmt/binding-linux-ppc64-gnu@0.83.0'
+  - '@oxfmt/binding-linux-riscv64-gnu@0.83.0'
+  - '@oxfmt/binding-linux-riscv64-musl@0.83.0'
+  - '@oxfmt/binding-linux-s390x-gnu@0.83.0'
+  - '@oxfmt/binding-linux-x64-gnu@0.83.0'
+  - '@oxfmt/binding-linux-x64-musl@0.83.0'
+  - '@oxfmt/binding-openharmony-arm64@0.83.0'
+  - '@oxfmt/binding-win32-arm64-msvc@0.83.0'
+  - '@oxfmt/binding-win32-ia32-msvc@0.83.0'
+  - '@oxfmt/binding-win32-x64-msvc@0.83.0'
+  - '@oxlint/binding-android-arm-eabi@1.98.0'
+  - '@oxlint/binding-android-arm64@1.98.0'
+  - '@oxlint/binding-darwin-arm64@1.98.0'
+  - '@oxlint/binding-darwin-x64@1.98.0'
+  - '@oxlint/binding-freebsd-x64@1.98.0'
+  - '@oxlint/binding-linux-arm-gnueabihf@1.98.0'
+  - '@oxlint/binding-linux-arm-musleabihf@1.98.0'
+  - '@oxlint/binding-linux-arm64-gnu@1.98.0'
+  - '@oxlint/binding-linux-arm64-musl@1.98.0'
+  - '@oxlint/binding-linux-ppc64-gnu@1.98.0'
+  - '@oxlint/binding-linux-riscv64-gnu@1.98.0'
+  - '@oxlint/binding-linux-riscv64-musl@1.98.0'
+  - '@oxlint/binding-linux-s390x-gnu@1.98.0'
+  - '@oxlint/binding-linux-x64-gnu@1.98.0'
+  - '@oxlint/binding-linux-x64-musl@1.98.0'
+  - '@oxlint/binding-openharmony-arm64@1.98.0'
+  - '@oxlint/binding-win32-arm64-msvc@1.98.0'
+  - '@oxlint/binding-win32-ia32-msvc@1.98.0'
+  - '@oxlint/binding-win32-x64-msvc@1.98.0'

@@ -35,6 +35,16 @@ describe.skipIf(!built)('prerendered content reads without JavaScript (principle
       expect(body, `${locale} missing a principle body`).toContain(principle)
       expect(body, `${locale} missing the numbered markers`).toContain('01 ·')
     })
+    it(`the ${locale} index pairs all nine principles with their mechanisms without JS`, () => {
+      const sections = html(file).match(/<details\b[^>]*>[\s\S]*?<\/details>/g) ?? []
+      const mechanism = locale === 'es' ? 'Mecanismo:' : 'Mechanism:'
+      expect(sections).toHaveLength(9)
+      sections.forEach((section, i) => {
+        const [summary, body] = section.split('</summary>')
+        expect(summary).toContain(`0${i + 1} ·`)
+        expect(body).toContain(mechanism)
+      })
+    })
     // The /raw/**.md mirror (emitted by @nuxt/content's llms feature) is the view an
     // LLM fetches. It is documented in the root AGENTS.md, so bind that it exists and
     // carries the rule; if the feature is turned off, this goes red.
@@ -52,4 +62,20 @@ describe.skipIf(!built)('prerendered content reads without JavaScript (principle
     expect(html('es/index.html'), 'Spanish home must be lang="es"').toContain('lang="es"')
     expect(html('404.html'), '404 fallback must be lang="en"').toContain('lang="en"')
   })
+})
+
+describe.skipIf(!built)('adoption without JavaScript', () => {
+  for (const [route, locale] of [
+    ['adoption', 'en'],
+    ['es/adopcion', 'es'],
+  ] as const) {
+    it(`${route} has a native form and a link on the home page`, () => {
+      expect(html(HOME[locale].file)).toContain(`href="/${route}"`)
+      const page = html(`${route}/index.html`)
+      expect(html(`raw/${locale}/adoption.md`)).toContain('Context Architecture')
+      expect(page).toContain(`action="/api/adoption?lang=${locale}"`)
+      for (const name of ['company', 'website', 'example', 'email', 'consent'])
+        expect(page).toContain(`name="${name}"`)
+    })
+  }
 })
