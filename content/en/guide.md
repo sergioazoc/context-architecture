@@ -435,7 +435,7 @@ repository and start with what it flags first.
 
 - The [specification](/): the rule, the autonomy spectrum, the mechanism kinds, and the nine
   principles in full.
-- The [comparison](/comparison) with context engineering and harness engineering: which layer each one
-  designs, and why this one sits below them at design time.
+- The [comparison](/comparison) shows how context engineering, harness engineering and Context
+  Architecture overlap during a migration.
 - The [skill](/skill): to run the work with your own agent.
 - The [glossary](/glossary): the terms used across the specification, defined.

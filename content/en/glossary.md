@@ -15,8 +15,7 @@ A software architecture for the age of AI agents: it structures a repository so 
 claims about itself, its structure, its behavior, and who can change it, is legible to the agent
 writing the code and to the people who answer for it, and bound to a mechanism that fails when that
 claim stops being true. It treats the repository itself (its file tree, boundaries, conventions, and
-embedded context) as a designed artifact, not an accident of growth. It is the design-time
-counterpart to context engineering and harness engineering. Sergio Azócar introduced the term for
+embedded context) as a designed artifact, not an accident of growth. Sergio Azócar introduced the term for
 software repositories in October 2025, and first published this specification in June 2026.
 
 The phrase is used elsewhere in senses that are not about the repository. Some data platforms call the
@@ -28,23 +27,18 @@ Architecture designs the repository.
 
 ## Context engineering
 
-The runtime discipline of deciding what enters the model's context window at each step: which files,
-instructions, and tool results are loaded. It designs the contents of the window. Context
-Architecture designs the thing the window looks at, the codebase. Better Context Architecture means
-there is less to compress at runtime. Popularized by Tobi Lütke and Andrej Karpathy in June 2025 and
-defined by Anthropic in September 2025.
+Context engineering is the practice of selecting, organizing and updating the information
+available to the model at each step of a task. It includes deciding which instructions to load,
+which files to retrieve and what to retain when summarizing a session.
 
 ## Harness engineering
 
-The discipline of designing everything wrapped around one agent: the execution loop, the tools it can
-call, the guides that steer it, and the sensors that catch its mistakes. As OpenAI (February 2026) and
-Thoughtworks (Birgitta Böckeler, April 2026) use the term, the harness reaches into the repository
-too: the AGENTS.md an agent reads as a map, the docs it treats as the source of truth, the custom
-linters that enforce the architecture. Context Architecture is not a rival to that work; it is the
-rule those guides and sensors either satisfy or not. Harness engineering wraps one agent with one
-toolchain; Context Architecture is a property of the repository, independent of the agent: every claim
-bound to a mechanism that fails, and the set of mechanisms itself bound (principle 09). Better Context
-Architecture means fewer corrective guardrails in any harness.
+Harness engineering is the practice of designing the environment in which an agent performs
+tasks, receives feedback and corrects errors. It covers tools, permissions and checks. It can
+also include repository structure and constraints on dependencies between modules.
+
+A CI check can be part of the harness and verify a claim the repository makes. The rule of
+Context Architecture also applies to changes that weaken that check.
 
 ## AGENTS.md
 

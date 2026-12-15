@@ -31,8 +31,8 @@ defineOgImageComponent('NuxtSeoTakumi', {
   title: 'Context Architecture vs. context engineering vs. harness engineering',
   description:
     locale.value === 'es'
-      ? 'Tres disciplinas, tres objetos de diseño'
-      : 'Three disciplines, three objects of design',
+      ? 'Cómo se relacionan durante una migración'
+      : 'How the practices overlap during a migration',
 })
 
 // The comparison page is a high-GEO surface; give it the manifesto's structured

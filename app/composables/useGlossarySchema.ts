@@ -14,7 +14,7 @@ import { CANONICAL_DEFINITION } from './useManifestoSchema'
 interface Term {
   id: string
   name: string
-  description: string
+  description?: string
   // Optional link to the same concept in an external knowledge graph (Wikidata),
   // so an engine can resolve the adjacent term to a known entity.
   sameAs?: string
@@ -30,15 +30,11 @@ const TERMS: Record<string, Term[]> = {
     {
       id: 'context-engineering',
       name: 'Context engineering',
-      description:
-        "Context engineering is the runtime discipline of deciding what information enters the model's context window at each moment: which files, instructions, and tool results are loaded for a given step. It designs the contents of the window; Context Architecture designs the codebase the window looks at.",
       sameAs: 'https://www.wikidata.org/wiki/Q137916163',
     },
     {
       id: 'harness-engineering',
       name: 'Harness engineering',
-      description:
-        'Harness engineering is the discipline of designing everything wrapped around one agent: the loop, the tools, the guides, and the sensors. As OpenAI and Thoughtworks use the term (2026), the harness reaches into the repository too, the AGENTS.md read as a map and the linters that enforce structure. Context Architecture is the rule those guides and sensors satisfy or miss, independent of the agent.',
     },
     {
       id: 'agents-md',
@@ -110,15 +106,11 @@ const TERMS: Record<string, Term[]> = {
     {
       id: 'context-engineering',
       name: 'Context engineering',
-      description:
-        'Context engineering es la disciplina de runtime que decide qué información entra a la ventana de contexto del modelo en cada momento: qué archivos, instrucciones y resultados de herramientas se cargan para un paso dado. Diseña los contenidos de la ventana; Context Architecture diseña el codebase que la ventana mira.',
       sameAs: 'https://www.wikidata.org/wiki/Q137916163',
     },
     {
       id: 'harness-engineering',
       name: 'Harness engineering',
-      description:
-        'Harness engineering es la disciplina de diseñar todo lo que envuelve a un agente: el bucle, las herramientas, las guías y los sensores. Tal como usan el término OpenAI y Thoughtworks (2026), el harness también alcanza el repositorio, el AGENTS.md que se lee como mapa y los linters que aplican la estructura. Context Architecture es la regla que esas guías y sensores cumplen o no, independiente del agente.',
     },
     {
       id: 'agents-md',
@@ -184,6 +176,7 @@ const TERMS: Record<string, Term[]> = {
 }
 
 export function useGlossarySchema(
+  markdown: string,
   page: Ref<{ title?: string; description?: string } | null | undefined>,
 ) {
   const { locale } = useI18n()
@@ -197,6 +190,17 @@ export function useGlossarySchema(
   const pageUrl = `${base}${route.path}`
   const author = `${base}/#identity`
   const terms = TERMS[lang] ?? TERMS.en ?? []
+
+  // The first paragraph under each practice heading is its public definition.
+  function definition(term: Term) {
+    if (term.description) return term.description
+    const paragraph = markdown
+      .split('## ' + term.name + '\n')[1]
+      ?.trim()
+      .split('\n\n')[0]
+    if (!paragraph) throw new Error('Missing glossary definition for ' + term.name)
+    return paragraph.replace(/\s+/g, ' ')
+  }
 
   // Emit the glossary term nodes through useSchemaOrg (not a separate useHead
   // script), so they join @nuxtjs/seo's WebSite/WebPage/Person in one @graph and
@@ -217,7 +221,7 @@ export function useGlossarySchema(
       '@type': 'DefinedTerm',
       '@id': `${base}/#${t.id}`,
       name: t.name,
-      description: t.description,
+      description: definition(t),
       ...(t.sameAs ? { sameAs: t.sameAs } : {}),
       inDefinedTermSet: { '@id': `${base}/#glossary` },
     })),

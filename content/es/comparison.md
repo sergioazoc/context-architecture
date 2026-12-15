@@ -1,102 +1,88 @@
 ---
 title: Context Architecture vs. context engineering vs. harness engineering
-description: Tres disciplinas, tres posturas frente al codebase. Context Architecture diseña el codebase mismo en tiempo de diseño, independiente de cualquier agente, la contraparte de context engineering (runtime) y harness engineering (el bucle de operación del agente). Una especificación de Sergio Azócar.
+description: Cómo se relacionan context engineering, harness engineering y Context Architecture en un repositorio. Una migración muestra qué ve el agente, cómo recibe feedback y qué decisiones puede verificar el equipo.
 eyebrow: Comparación
-definition: Context engineering diseña el contenido de la ventana de contexto. Harness engineering diseña todo lo que envuelve a un agente. Context Architecture diseña el codebase mismo, en tiempo de diseño e independiente de cualquier agente.
+definition: Context engineering selecciona y mantiene la información disponible para el modelo. Harness engineering diseña el entorno en el que un agente actúa y recibe feedback. Context Architecture estructura el repositorio para que las personas y los agentes puedan encontrar sus reglas y comprobar que se cumplen.
 ---
 
-Los términos se confunden fácil porque todos tocan agentes de IA y código. No son competidores. Toman
-posturas distintas frente al codebase. La distinción se traza mejor con una sola pregunta: ¿qué diseña
-cada uno?
+Un equipo puede estar aplicando Context Architecture sin conocer el nombre. Si su repositorio
+cumple [la regla y los nueve principios](/es), ya la aplica, independientemente del agente que
+use o de que llame harness engineering a ese trabajo.
 
-## Las tres disciplinas
+## Cómo se relacionan las tres prácticas
 
-| Disciplina               | Qué diseña                                       | Capa                                  | Pregunta que responde                                                        |
-| ------------------------ | ------------------------------------------------ | ------------------------------------- | ---------------------------------------------------------------------------- |
-| Context engineering      | El contenido de la ventana de contexto           | Runtime                               | ¿Qué ve el modelo ahora mismo?                                               |
-| Harness engineering      | Las guías y sensores que envuelven a un agente   | El bucle de operación del agente      | ¿Cómo se orienta y se corrige este agente?                                   |
-| **Context Architecture** | **El codebase mismo**                            | **Arquitectura de software (diseño)** | **¿Cómo se estructura el sistema para que personas y agentes lo entiendan?** |
+Un mismo archivo puede servir a las tres. Pensemos en un `AGENTS.md` que indica dónde están
+los tests de un módulo y cómo ejecutarlos.
+
+| Práctica | Pregunta | Ejemplo |
+| --- | --- | --- |
+| Context engineering | ¿Qué información necesita el modelo en este paso? | Cargar las instrucciones del módulo cuando el agente empieza a trabajar en él. |
+| Harness engineering | ¿Cómo puede el agente usar esa información y corregir un error? | Permitirle ejecutar el comando y leer el error antes de proponer un cambio. |
+| Context Architecture | ¿Qué afirma el repositorio y qué falla si deja de ser cierto? | Comprobar que la ruta documentada existe y que el comando sigue ejecutando los tests indicados. |
 
 ::diagram-layers
 ::
 
-Algunos proveedores usan "context architecture" para la primera fila, la disposición en runtime de la
-ventana de contexto. Esta especificación llama a eso context engineering y reserva Context Architecture
-para el codebase.
+El uso de estos términos varía entre equipos. [Anthropic (septiembre de 2025)](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+incluye en context engineering la búsqueda de información a medida que se necesita y el resumen de
+pasos anteriores. [OpenAI (febrero de 2026)](https://openai.com/index/harness-engineering/) incluye
+en harness engineering la organización del código por dominio, las restricciones entre módulos y
+la verificación de la documentación. [Birgitta Böckeler (abril de 2026)](https://martinfowler.com/articles/harness-engineering.html)
+describe guías que orientan al agente y sensores que le dan feedback. La estructura del repositorio
+y sus tests pueden cumplir ambas funciones.
 
-## El codebase como entrada vs. el codebase como objeto
+## Cómo retirar una dependencia
 
-Las otras disciplinas tratan al codebase como una _entrada_. El harness lo lee. Context engineering lo
-comprime en una ventana. El agente lo navega. En todos los casos el codebase es un dato dado, algo que
-se consume.
+Supongamos que un equipo está eliminando una librería de i18n por etapas. Los componentes nuevos
+deben usar texto plano. Cientos de componentes existentes todavía importan la librería. Si el
+agente toma como referencia el componente de al lado, puede copiar el import aunque el equipo
+ya haya actualizado las instrucciones.
 
-Context Architecture trata al codebase como el _objeto de diseño_. Pregunta cómo debería estructurarse
-el repo en primer lugar, antes de que algún agente lo lea.
+**Context engineering.** Al abrir un componente, el agente recibe la decisión de migrar y un
+ejemplo cercano que ya usa el patrón nuevo. El ejemplo le muestra cómo hacer el cambio.
 
-Esta es la línea que sigue separando a las disciplinas ahora que harness engineering se movió hacia el
-repositorio. Tal como usan el término OpenAI y Thoughtworks hoy, el harness incluye el AGENTS.md que el
-agente lee y los linters que aplican la estructura, y Thoughtworks trata el harness de un agente de
-código como una forma de context engineering. La postura es lo que las divide: el harness y context
-engineering consumen el codebase para un agente en un momento; Context Architecture diseña el codebase,
-y su regla se sostiene sea cual sea el agente o el harness que lea el resultado.
+**Harness engineering.** Después de la edición se ejecuta lint. Si el agente agrega un import
+prohibido, recibe el archivo, la línea y un ejemplo de cómo reemplazarlo. Puede corregir el
+cambio en la misma sesión.
 
-Y hay una relación causal entre las capas. Un codebase con buena Context Architecture le baja el
-trabajo a toda otra: menos que comprimir en runtime, menos guardrails correctivos en el harness, menos
-errores que parchar entre sesiones. La estructura bien hecha en tiempo de diseño rinde en todo lo que
-viene aguas abajo.
+**Context Architecture.** El equipo deja explícita la regla de migración en el repositorio.
+Por ejemplo, un check de CI puede comparar los imports del PR con los de la versión base. Para
+verificar el check hacen falta dos casos. Un import antiguo que sigue intacto debe pasar. Un
+import nuevo en un archivo que ya usa la librería debe fallar. Una lista de archivos exentos
+dejaría pasar el segundo caso.
 
-## Harness engineering, tal como lo usa OpenAI
+La misma regla de lint puede darle feedback al agente y hacer cumplir la decisión del equipo.
+Importa precisar el alcance. Un check de imports directos todavía permite agregar una llamada
+a través de un import existente. Si el equipo quiere impedir todo uso nuevo, también tiene
+que verificar esas llamadas.
 
-El relato de OpenAI sobre harness engineering (febrero de 2026) describe un AGENTS.md de alrededor de
-cien líneas como mapa, un directorio docs tratado como el system of record, linters custom cuyos
-mensajes orientan al agente, y tareas de fondo que recogen docs obsoletos. Thoughtworks (Böckeler,
-abril de 2026) divide el mismo trabajo en guías y sensores, y nombra las architectural fitness
-functions entre ellos. Eso es casi todo el territorio de Context Architecture, descrito como una
-práctica con un toolchain, meses antes de que se publicara esta especificación.
+## Qué cubre el harness actual
 
-Context Architecture no es esa práctica; es la regla que la práctica cumple o no. El "promote the rule
-into code" de OpenAI y los sensores de Böckeler son mecanismos en el sentido que se usa aquí. Lo que
-esta especificación añade es que la regla también aplica a las afirmaciones en prosa, un AGENTS.md que
-cita un archivo borrado es una violación, y al propio conjunto de mecanismos (principio 09), que ninguna
-práctica de harness ata.
+Elige una afirmación de la que dependa el equipo. Introduce un cambio que la contradiga e
+identifica qué falla. Después revisa quién puede desactivar esa verificación.
 
-## Scorecards de readiness y linters de instrucciones
+En el ejemplo de la migración, elimina el paso de lint de CI en una rama de prueba. ¿Puede el
+mismo PR agregar el import y pasar sin autorización? El principio 09 aplica la regla a los propios
+checks. El repositorio define quién puede autorizar un cambio en ellos. La protección de la rama
+y las revisiones obligatorias pueden hacer cumplir esa decisión.
 
-La aptitud de un repositorio para agentes ahora se puntúa. El Agent Readiness de Factory califica
-pilares por niveles; agent-ready y agents-lint revisan hooks, rulesets, rutas muertas y scripts
-obsoletos. Son primos cercanos de Context Architecture y útiles junto a ella, pero miden presencia:
-¿hay un linter, hay tests, hay un AGENTS.md? Context Architecture pregunta si cada mecanismo falla
-cuando su afirmación deja de ser cierta, y si el propio checklist está atado. Un scorecard puede salir
-en verde con tests que nunca fallan; la regla no.
+Si el harness ya cubre ambos casos, el equipo puede conservar esos mecanismos. La
+[guía de implementación](/es/guia) explica cómo auditar el resto del repositorio. Al cambiar
+de agente, las decisiones del equipo deberían seguir vigentes aunque cambie la forma en que
+cada agente recibe feedback.
 
-## Una analogía
+## Qué mide un reporte de readiness
 
-Harness engineering diseña el vehículo, sus controles de seguridad y las notas del propio conductor
-sobre las calles. Context engineering decide qué mapa cargar en cada viaje. Context Architecture es el
-urbanismo de la ciudad misma: calles con nombres claros y barrios con lógica interna dejan que
-cualquier conductor, persona o agente, navegue sin un GPS sofisticado.
+Un reporte de readiness puede inventariar herramientas y detectar referencias rotas. Conviene
+revisar qué demuestra cada resultado. Encontrar una configuración de lint, ejecutarla en un PR
+y bloquear un cambio sin autorización en esa configuración son tres garantías distintas.
+Un reporte puede verificar cualquiera de ellas si pone a prueba el fallo correspondiente.
 
-Una ciudad bien planificada no es una función que le atornillas a una mala. Es el sustrato que abarata
-cada trayecto por ella. Esa es la relación de Context Architecture con las capas de arriba.
+## Trabajos relacionados
 
-## Trabajo relacionado, con fecha
-
-Context Architecture declara su linaje en vez de reclamar novedad sobre él. Cada uno de estos precede
-o corre en paralelo a la especificación y respalda una parte de ella.
-
-- **Ford, Parsons y Kua, 2017.** Architectural fitness functions: una verificación objetiva atada a
-  una característica arquitectónica. El linaje de la palabra "mecanismo" aquí.
-- **Anthropic, septiembre de 2025.** Las jerarquías de archivos, las convenciones de nombres y las
-  marcas de tiempo son señales que un agente lee, que es lo que dicen los principios 01 y 04.
-- **Simon Willison, septiembre y octubre de 2025.** Una suite de tests robusta y estable deja volar a
-  las herramientas agénticas, y un AGENTS.md debe llevar ejemplos de comandos reales (principios 05 y
-  08).
-- **Birgitta Böckeler, octubre de 2025 y 2026.** La taxonomía de spec-driven (principio 06) y los
-  sensores del harness, incluidas las fitness functions, en que se apoya esta página.
-- **OpenAI, febrero de 2026.** Harness engineering: AGENTS.md como mapa, docs como system of record, y
-  "promote the rule into code" (principios 01, 02, 07).
-- **Gloaguen et al., 2026.** Los archivos de resumen del repositorio no suben en general la tasa de
-  éxito y añaden más de 20% al coste de inferencia, por lo que el principio 02 limita un AGENTS.md a lo
-  que el código no puede decir.
-- **Thoughtworks Technology Radar, 2026.** AGENTS.md, agent instruction bloat, feedback sensors y
-  codebase cognitive debt, los nombres del campo para lo que la regla ata.
+- **Ford, Parsons y Kua (2017).** Las fitness functions evalúan una propiedad concreta de una
+  arquitectura. Un ejemplo es un check de dependencias entre dominios.
+- **Birgitta Böckeler (mayo de 2026).** [Maintainability sensors for coding agents](https://www.martinfowler.com/articles/sensors-for-coding-agents.html)
+  explora cómo reciben los agentes feedback sobre mantenibilidad y regresiones.
+- El [glosario](/es/glosario) recoge otros usos del término context architecture y define las
+  prácticas relacionadas tal como se usan en esta especificación.
