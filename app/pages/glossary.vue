@@ -33,7 +33,7 @@ defineOgImageComponent('NuxtSeoTakumi', {
 })
 
 // The glossary's structured data is a DefinedTermSet of all the terms it defines.
-useGlossarySchema(page)
+useGlossarySchema(raw.value, page)
 </script>
 
 <template>

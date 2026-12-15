@@ -223,7 +223,7 @@ export default defineNuxtConfig({
         title: 'Canonical definition',
         description:
           CANONICAL_DEFINITION.en +
-          ' It is the design-time counterpart to context engineering (runtime) and harness engineering (everything wrapped around one agent). Introduced by Sergio Azócar in October 2025.',
+          ' Its rule applies across agents and harnesses, including to the checks that enforce repository claims. Introduced by Sergio Azócar in October 2025.',
         links: [
           { title: 'The manifesto', href: 'https://context-architecture.dev/' },
           {

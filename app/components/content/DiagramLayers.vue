@@ -48,38 +48,38 @@ const layers = ['runtime', 'operations', 'design'] as const
   "en": {
     "runtime": {
       "title": "Context engineering",
-      "description": "What the model sees now",
-      "label": "Runtime"
+      "description": "Which information the model receives",
+      "label": "Context"
     },
     "operations": {
       "title": "Harness engineering",
-      "description": "How the agent operates",
+      "description": "How the agent acts and gets feedback",
       "label": "Operations"
     },
     "design": {
       "title": "Context Architecture",
-      "description": "How the codebase is structured",
-      "label": "Design time"
+      "description": "How the repository makes its rules verifiable",
+      "label": "Repository"
     },
-    "caption": "Three disciplines, three layers. Context Architecture is the design-time foundation."
+    "caption": "One lint rule can guide an agent and enforce a repository constraint."
   },
   "es": {
     "runtime": {
       "title": "Context engineering",
-      "description": "Qué ve el modelo ahora",
-      "label": "Runtime"
+      "description": "Qué información recibe el modelo",
+      "label": "Contexto"
     },
     "operations": {
       "title": "Harness engineering",
-      "description": "Cómo opera el agente",
+      "description": "Cómo actúa el agente y recibe feedback",
       "label": "Operación"
     },
     "design": {
       "title": "Context Architecture",
-      "description": "Cómo se estructura el codebase",
-      "label": "Diseño"
+      "description": "Cómo se verifican las reglas del repositorio",
+      "label": "Repositorio"
     },
-    "caption": "Tres disciplinas, tres capas. Context Architecture es la base de diseño."
+    "caption": "Una regla de lint puede orientar al agente y hacer cumplir una restricción del repositorio."
   }
 }
 </i18n>

@@ -449,7 +449,7 @@ Apúntalo a tu repositorio y empieza por lo que marca primero.
 
 - La [especificación](/es): la regla, el espectro de autonomía, los tipos de mecanismo y los nueve
   principios completos.
-- La [comparación](/es/comparacion) con context engineering y harness engineering: qué capa diseña cada
-  una, y por qué esta se sitúa debajo de ellas en tiempo de diseño.
+- La [comparación](/es/comparacion) muestra cómo se relacionan context engineering, harness engineering
+  y Context Architecture durante una migración.
 - El [skill](/es/skill): para correr el trabajo con tu propio agente.
 - El [glosario](/es/glosario): los términos que se usan en la especificación, definidos.

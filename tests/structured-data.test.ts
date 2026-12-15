@@ -83,3 +83,26 @@ describe.skipIf(!built)('structured data floor (citability / GEO)', () => {
     }
   })
 })
+
+describe.skipIf(!built)('glossary definitions for adjacent practices', () => {
+  for (const [lang, path] of [
+    ['en', 'glossary'],
+    ['es', 'es/glosario'],
+  ] as const) {
+    it(`uses the same ${lang} definitions in the raw glossary and JSON-LD`, () => {
+      const raw = html(`raw/${lang}/glossary.md`)
+      const block = html(`${path}/index.html`).match(
+        /<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/s,
+      )
+      const graph = JSON.parse(block?.[1] ?? '{}')['@graph'] as {
+        name?: string
+        description?: string
+      }[]
+      for (const name of ['Context engineering', 'Harness engineering']) {
+        const term = graph.find((node) => node.name === name)
+        expect(term?.description).toBeTruthy()
+        expect(raw.replace(/\s+/g, ' ')).toContain(`## ${name} ${term?.description}`)
+      }
+    })
+  }
+})
