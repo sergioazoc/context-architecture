@@ -1,121 +1,85 @@
 <script setup lang="ts">
-// The layers map: three disciplines, three layers. Context
-// Architecture is the design-time foundation the others rest on.
-// Hairlines + mono labels + currentColor so it inverts cleanly in dark mode.
-const { locale } = useI18n()
-
-const t = computed(() => {
-  const en = {
-    caption: 'Three disciplines, three layers. Context Architecture is the design-time foundation.',
-    runtime: 'RUNTIME',
-    ops: 'OPERATIONS',
-    design: 'DESIGN-TIME',
-    ce: 'Context engineering',
-    ceSub: 'what the model sees now',
-    he: 'Harness engineering',
-    heSub: 'how the agent operates',
-    ca: 'Context Architecture',
-    caSub: 'how the codebase is structured',
-    foundation: 'reduces the work of every layer above',
-  }
-  const es = {
-    caption: 'Tres disciplinas, tres capas. Context Architecture es la base de diseño.',
-    runtime: 'RUNTIME',
-    ops: 'OPERACIÓN',
-    design: 'DISEÑO',
-    ce: 'Context engineering',
-    ceSub: 'qué ve el modelo ahora',
-    he: 'Harness engineering',
-    heSub: 'cómo opera el agente',
-    ca: 'Context Architecture',
-    caSub: 'cómo se estructura el codebase',
-    foundation: 'reduce el trabajo de cada capa superior',
-  }
-  return locale.value === 'es' ? es : en
-})
+const { t } = useI18n({ useScope: 'local' })
+const layers = ['runtime', 'operations', 'design'] as const
 </script>
-
 <template>
-  <figure class="my-10 text-default">
-    <svg
-      viewBox="0 0 640 290"
-      role="img"
-      :aria-label="t.caption"
-      class="w-full"
-      fill="none"
-      font-family="'IBM Plex Mono', ui-monospace, monospace"
+  <figure class="my-10">
+    <div
+      v-for="(layer, i) in layers"
+      :key="layer"
+      class="group grid grid-cols-[28%_1fr] items-center gap-4 border-t border-default py-4 sm:grid-cols-[25%_1fr_auto]"
     >
-      <!-- Runtime: context engineering -->
-      <rect
-        x="80"
-        y="8"
-        width="540"
-        height="64"
-        rx="2"
-        stroke="currentColor"
-        stroke-opacity="0.35"
-      />
-      <text x="20" y="44" font-size="10" fill="currentColor" fill-opacity="0.55">
-        {{ t.runtime }}
-      </text>
-      <text x="100" y="36" font-size="15" fill="currentColor">{{ t.ce }}</text>
-      <text x="100" y="56" font-size="11" fill="currentColor" fill-opacity="0.6">
-        {{ t.ceSub }}
-      </text>
-
-      <!-- Operations: harness engineering -->
-      <rect
-        x="80"
-        y="88"
-        width="540"
-        height="64"
-        rx="2"
-        stroke="currentColor"
-        stroke-opacity="0.35"
-      />
-      <text x="20" y="124" font-size="10" fill="currentColor" fill-opacity="0.55">{{ t.ops }}</text>
-      <text x="100" y="116" font-size="15" fill="currentColor">{{ t.he }}</text>
-      <text x="100" y="136" font-size="11" fill="currentColor" fill-opacity="0.6">
-        {{ t.heSub }}
-      </text>
-
-      <!-- Design-time: Context Architecture (the foundation) -->
-      <rect
-        x="80"
-        y="168"
-        width="540"
-        height="72"
-        rx="2"
-        style="stroke: var(--ca-accent)"
-        stroke-width="1.5"
-      />
-      <text x="20" y="208" font-size="10" style="fill: var(--ca-accent)">{{ t.design }}</text>
-      <text x="100" y="198" font-size="15" style="fill: var(--ca-accent)" font-weight="600">
-        {{ t.ca }}
-      </text>
-      <text x="100" y="220" font-size="11" fill="currentColor" fill-opacity="0.7">
-        {{ t.caSub }}
-      </text>
-
-      <!-- Upward leverage arrow -->
-      <line
-        x1="350"
-        y1="168"
-        x2="350"
-        y2="156"
-        style="stroke: var(--ca-accent)"
-        stroke-width="1.5"
-      />
-      <path
-        d="M346 159 L350 152 L354 159"
-        style="stroke: var(--ca-accent)"
-        stroke-width="1.5"
-        stroke-linejoin="round"
-      />
-      <text x="362" y="262" font-size="11" style="fill: var(--ca-accent)">
-        ↑ {{ t.foundation }}
-      </text>
-    </svg>
-    <figcaption class="mt-3 font-mono text-xs text-muted">{{ t.caption }}</figcaption>
+      <svg
+        aria-hidden="true"
+        class="w-full stroke-current text-primary"
+        viewBox="0 0 174 80"
+        fill="none"
+        stroke-width="1"
+      >
+        <path d="M9 7v46M132 7v45M41 27v48M164 27v48" stroke-dasharray="2 3" />
+        <g v-for="k in [2, 1, 0]" :key="k" :transform="`translate(9 ${5 + k * 21})`">
+          <g
+            class="transition-transform duration-500"
+            :class="k === i ? 'group-hover:-translate-y-1' : 'opacity-40'"
+          >
+            <path d="M0 0h123l32 20H32Z" :class="k === i ? 'fill-current' : 'fill-default'" />
+            <path d="M0 0v4l32 20h123v-4M32 20v4" />
+            <path v-if="k === i" d="M32 7h40m-30 6h63" stroke="var(--ca-paper)" />
+          </g>
+        </g>
+      </svg>
+      <div>
+        <div class="font-display text-base font-bold tracking-tight sm:text-lg">
+          {{ t(layer + '.title') }}
+        </div>
+        <div class="text-sm">{{ t(layer + '.description') }}</div>
+      </div>
+      <div class="hidden font-mono text-xs uppercase text-muted sm:block">
+        {{ t(layer + '.label') }}
+      </div>
+    </div>
+    <figcaption class="border-t border-default pt-4 font-mono text-xs text-muted">
+      {{ t('caption') }}
+    </figcaption>
   </figure>
 </template>
+<i18n lang="json">
+{
+  "en": {
+    "runtime": {
+      "title": "Context engineering",
+      "description": "What the model sees now",
+      "label": "Runtime"
+    },
+    "operations": {
+      "title": "Harness engineering",
+      "description": "How the agent operates",
+      "label": "Operations"
+    },
+    "design": {
+      "title": "Context Architecture",
+      "description": "How the codebase is structured",
+      "label": "Design time"
+    },
+    "caption": "Three disciplines, three layers. Context Architecture is the design-time foundation."
+  },
+  "es": {
+    "runtime": {
+      "title": "Context engineering",
+      "description": "Qué ve el modelo ahora",
+      "label": "Runtime"
+    },
+    "operations": {
+      "title": "Harness engineering",
+      "description": "Cómo opera el agente",
+      "label": "Operación"
+    },
+    "design": {
+      "title": "Context Architecture",
+      "description": "Cómo se estructura el codebase",
+      "label": "Diseño"
+    },
+    "caption": "Tres disciplinas, tres capas. Context Architecture es la base de diseño."
+  }
+}
+</i18n>

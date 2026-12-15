@@ -6,19 +6,19 @@ const { t } = useI18n({ useScope: 'local' })
 </script>
 
 <template>
-  <div>
-    <p class="mb-5 max-w-[70ch] font-mono text-xs leading-relaxed text-muted">
+  <div class="border-t border-default bg-elevated px-4 py-6 sm:px-7">
+    <p class="mb-5 border-b border-default pb-4 font-mono text-xs leading-relaxed text-muted">
       {{ t('agentNote') }}
     </p>
     <pre
-      class="font-mono text-sm leading-[1.7] whitespace-pre-wrap break-words [tab-size:2] text-muted"
+      class="font-mono text-sm leading-[1.7] whitespace-pre-wrap wrap-anywhere [tab-size:2] text-default"
       >{{ source }}</pre>
   </div>
 </template>
 
 <i18n lang="json">
 {
-  "en": { "agentNote": "The raw source an agent consumes. The same document, one representation away." },
-  "es": { "agentNote": "El contexto crudo que consume un agente. El mismo documento, a una representación de distancia." }
+  "en": { "agentNote": "Markdown source" },
+  "es": { "agentNote": "Fuente en Markdown" }
 }
 </i18n>

@@ -10,26 +10,26 @@ export default defineAppConfig({
 
     // --- Prose ("ink on paper") -------------------------------------------
     // The manifesto is rendered by Nuxt UI's prose components. The reading
-    // typography lives here as Tailwind utilities (no hand-written CSS): serif
-    // headings carry hierarchy by weight, mono for structure, one accent for
+    // typography lives here as Tailwind utilities (no hand-written CSS): display
+    // headings establish hierarchy, mono for structure, one accent for
     // links. These overrides extend the Nuxt UI defaults, so only the deltas
     // from "ink on paper" are listed. Values mirror the former .ca-doc block.
     prose: {
-      // Sections. Hairline rule on top, generous space above, serif weight.
+      // Sections. Hairline rule on top, generous space above, display type.
       h2: {
         slots: {
-          base: 'font-serif text-2xl font-semibold tracking-[-0.01em] leading-[1.15] mt-14 mb-4 pt-6 border-t border-default',
+          base: 'font-display text-xl sm:text-2xl font-[750] tracking-[-0.04em] leading-[1.15] mt-12 mb-5 pt-6 border-t border-default',
         },
       },
       // Principles / questions.
       h3: {
         slots: {
-          base: 'font-serif text-xl font-semibold leading-[1.2] mt-9 mb-3',
+          base: 'font-display text-lg sm:text-xl font-bold tracking-tight leading-[1.2] mt-9 mb-3',
         },
       },
       h4: {
         slots: {
-          base: 'font-serif text-lg font-semibold mt-7 mb-2',
+          base: 'font-display text-lg font-bold tracking-tight mt-7 mb-2',
         },
       },
       // Reading column: body measure + comfortable leading.
@@ -52,7 +52,7 @@ export default defineAppConfig({
       // Code blocks: same surface, hairline, no decorative chrome.
       pre: {
         slots: {
-          base: 'font-mono text-sm leading-[1.6] border border-default bg-(--ca-code-bg) rounded-[2px] px-5 py-4',
+          base: 'font-mono text-sm leading-[1.6] border border-default bg-(--ca-code-bg) rounded-none px-5 py-4 [&_span]:text-default!',
         },
       },
       // Quotes: accent rule, muted text, never italic.
@@ -62,15 +62,15 @@ export default defineAppConfig({
       // Tables: minimal, hairline bottom rules only; mono uppercase headers.
       table: {
         slots: {
-          root: 'relative my-6 overflow-x-auto',
-          base: 'w-full text-sm border-collapse max-sm:wrap-anywhere',
+          root: 'relative my-6 overflow-x-auto border-t border-default',
+          base: 'w-full text-sm border-collapse max-sm:min-w-xl',
         },
       },
       th: {
-        base: 'py-[0.6rem] px-3 text-left font-mono text-xs font-medium uppercase tracking-[0.04em] text-muted border-t-0 border-e-0 first:border-s-0 border-b border-default',
+        base: 'bg-elevated py-3 px-3 text-left font-mono text-xs font-medium uppercase tracking-[0.04em] text-muted border-t-0 border-e-0 first:border-s-0 border-b border-default',
       },
       td: {
-        base: 'py-[0.6rem] px-3 text-sm align-top border-e-0 first:border-s-0 border-b border-default',
+        base: 'py-4 px-3 text-sm align-top border-e-0 first:border-s-0 border-b border-default',
       },
       ul: {
         base: 'ps-5 my-4',

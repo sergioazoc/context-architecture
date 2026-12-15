@@ -39,6 +39,8 @@ useGlossarySchema(page)
 <template>
   <div>
     <DocHero
+      kind="glossary"
+      :links="toc"
       v-model:view="view"
       :eyebrow="page?.eyebrow"
       :title="page?.title ?? 'Glossary'"

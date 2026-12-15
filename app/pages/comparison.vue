@@ -43,6 +43,8 @@ useManifestoSchema(page)
 <template>
   <div>
     <DocHero
+      kind="comparison"
+      :links="toc"
       v-model:view="view"
       :eyebrow="page?.eyebrow"
       :title="page?.title ?? 'Comparison'"

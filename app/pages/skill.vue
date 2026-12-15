@@ -41,6 +41,8 @@ useManifestoSchema(page)
 <template>
   <div>
     <DocHero
+      kind="skill"
+      :links="toc"
       v-model:view="view"
       :eyebrow="page?.eyebrow"
       :title="page?.title ?? 'The Context Architecture skill'"

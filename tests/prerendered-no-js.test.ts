@@ -79,3 +79,28 @@ describe.skipIf(!built)('adoption without JavaScript', () => {
     })
   }
 })
+
+describe.skipIf(!built)('document navigation and introductions', () => {
+  for (const [route, count] of [
+    ['guide', 2],
+    ['es/guia', 2],
+    ['comparison', 2],
+    ['es/comparacion', 2],
+    ['skill', 3],
+    ['es/skill', 3],
+    ['glossary', 13],
+    ['es/glosario', 13],
+  ] as const) {
+    it(`${route} renders readable copy and working section links`, () => {
+      const page = html(`${route}/index.html`)
+      expect(page).not.toContain('[object Object]')
+      const nav =
+        page.match(
+          /<nav aria-label="(?:Jump to a section|Ir a una sección)"[^>]*>([\s\S]*?)<\/nav>/,
+        )?.[1] ?? ''
+      const links = [...nav.matchAll(/href="#([^"]+)"/g)]
+      expect(links.length).toBeGreaterThanOrEqual(count)
+      for (const [, id] of links) expect(page).toContain(`id="${id}"`)
+    })
+  }
+})

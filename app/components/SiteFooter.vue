@@ -1,9 +1,9 @@
 <script setup lang="ts">
 const { t, locale } = useI18n({ useScope: 'local' })
 
-// Site-wide metadata. Single source for footer + schema/SEO. Page navigation
-// lives in the header (SiteHeader); the footer carries provenance only.
+// Site-wide metadata. Single source for footer + schema/SEO. The footer also provides a static route back to the specification.
 const meta = useSiteMeta()
+const localePath = useLocalePath()
 
 // The publication date is presentation, so localize it here from the ISO source
 // rather than hard-coding a language. UTC avoids a timezone month shift.
@@ -29,6 +29,18 @@ const publishedLabel = computed(() => {
   >
     <template #top>
       <div class="mx-auto max-w-6xl px-6">
+        <div
+          class="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-default pb-6"
+        >
+          <NuxtLink
+            :to="localePath('/')"
+            class="flex items-center gap-2 font-display text-lg font-[750] tracking-tighter"
+            ><SiteMark /> Context Architecture</NuxtLink
+          >
+          <a href="#" class="flex items-center gap-2 font-mono text-xs text-primary hover:underline"
+            >{{ t('top') }} <UIcon name="i-lucide-arrow-up" class="size-4"
+          /></a>
+        </div>
         <dl
           class="grid grid-cols-1 gap-x-10 gap-y-4 font-mono text-xs text-muted sm:grid-cols-2 lg:grid-cols-4"
         >
@@ -98,6 +110,7 @@ const publishedLabel = computed(() => {
 <i18n lang="json">
 {
   "en": {
+    "top": "Back to top",
     "license": "License",
     "manifesto": "Manifesto",
     "code": "Code",
@@ -106,6 +119,7 @@ const publishedLabel = computed(() => {
     "author": "Author"
   },
   "es": {
+    "top": "Volver arriba",
     "license": "Licencia",
     "manifesto": "Manifiesto",
     "code": "Código",

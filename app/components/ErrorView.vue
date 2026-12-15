@@ -12,25 +12,34 @@ defineProps<{ code: number | string; title: string; message: string }>()
       <div class="mx-auto max-w-6xl px-6 py-4">
         <NuxtLink
           to="/"
-          class="font-mono text-sm font-medium tracking-tight text-default no-underline"
+          class="flex items-center gap-2 font-display text-xl font-[750] tracking-tighter text-default no-underline"
         >
-          Context Architecture
+          <SiteMark /> Context Architecture
         </NuxtLink>
       </div>
     </header>
 
-    <main class="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-24">
-      <p class="font-mono text-xs uppercase tracking-[0.08em] text-muted">{{ code }}</p>
-      <h1 class="mt-3 font-serif text-3xl leading-tight text-default">{{ title }}</h1>
-      <p class="mt-4 max-w-(--ca-measure) leading-[1.65] text-muted">{{ message }}</p>
-      <p class="mt-8">
-        <NuxtLink
-          to="/"
-          class="text-primary underline decoration-1 underline-offset-2 transition-colors hover:text-(--ca-accent-ink)"
+    <main
+      class="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-6 py-16 md:grid-cols-2"
+    >
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.08em] text-muted">{{ code }}</p>
+        <h1
+          class="mt-3 font-display text-4xl leading-tight font-[750] tracking-tighter text-default"
         >
-          Return to the manifesto
-        </NuxtLink>
-      </p>
+          {{ title }}
+        </h1>
+        <p class="mt-4 max-w-(--ca-measure) leading-[1.65] text-muted">{{ message }}</p>
+        <p class="mt-8">
+          <NuxtLink
+            to="/"
+            class="text-primary underline decoration-1 underline-offset-2 transition-colors hover:text-(--ca-accent-ink)"
+          >
+            Return to the manifesto
+          </NuxtLink>
+        </p>
+      </div>
+      <DocumentPlate kind="error" />
     </main>
   </div>
 </template>

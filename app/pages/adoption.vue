@@ -14,23 +14,31 @@ defineOgImageComponent('NuxtSeoTakumi', {
 })
 </script>
 <template>
-  <UContainer v-if="page" class="py-12 sm:py-20">
-    <div class="mx-auto max-w-3xl">
-      <p class="font-mono text-xs uppercase tracking-widest text-muted">{{ page.eyebrow }}</p>
+  <UContainer
+    v-if="page"
+    class="grid gap-8 py-10 md:py-14 lg:gap-16"
+    :class="view === 'human' ? 'md:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]' : ''"
+  >
+    <div class="max-w-(--ca-measure)">
+      <p class="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-muted">
+        <span class="h-px w-7 bg-current" />{{ page.eyebrow }}
+      </p>
       <h1
-        class="mt-4 font-display text-3xl font-[750] tracking-tighter min-[360px]:text-4xl sm:text-5xl"
+        class="mt-4 font-display text-[clamp(2rem,3.8vw,3.25rem)] leading-[1.06] font-[750] tracking-[-0.045em] text-balance"
       >
         {{ page.title }}
       </h1>
-      <p class="mt-5 max-w-(--ca-measure) font-serif text-xl leading-relaxed">
-        {{ page.definition }}
-      </p>
-      <ViewToggle v-model="view" class="my-6" />
-      <template v-if="view === 'human'">
-        <ContentRenderer :value="page" />
-        <SubmissionForm :key="locale" class="mt-8" />
-      </template>
-      <RawSourceView v-else :source="locale === 'es' ? es : en" />
+      <p class="mt-5 text-lg leading-relaxed">{{ page.definition }}</p>
+      <ViewToggle v-model="view" class="mt-6" />
+      <DocumentPlate v-if="view === 'human'" kind="adoption" class="mt-8 hidden md:block" />
     </div>
+    <div
+      v-if="view === 'human'"
+      class="border-t border-default md:border-s md:border-t-0 md:ps-8 lg:ps-12"
+    >
+      <ContentRenderer :value="page" class="text-sm md:[&_p:first-child]:mt-0" />
+      <SubmissionForm :key="locale" class="mt-6" />
+    </div>
+    <RawSourceView v-else :source="locale === 'es' ? es : en" />
   </UContainer>
 </template>

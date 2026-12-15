@@ -36,13 +36,21 @@ async function submit(event: SubmitEvent) {
     >
       <input type="hidden" name="locale" :value="locale" />
       <input hidden tabindex="-1" autocomplete="off" name="fax" aria-hidden="true" />
-      <label class="grid gap-1"
+      <label class="grid gap-2 font-mono text-xs"
         >{{ t('company')
-        }}<UInput name="company" required maxlength="120" autocomplete="organization"
+        }}<UInput
+          size="lg"
+          class="font-serif"
+          name="company"
+          required
+          maxlength="120"
+          autocomplete="organization"
       /></label>
-      <label class="grid gap-1"
+      <label class="grid gap-2 font-mono text-xs"
         >{{ t('website')
         }}<UInput
+          size="lg"
+          class="font-serif"
           name="website"
           type="url"
           pattern="https://.+"
@@ -51,16 +59,30 @@ async function submit(event: SubmitEvent) {
           maxlength="500"
           autocomplete="url"
       /></label>
-      <label class="grid gap-1"
-        >{{ t('example') }}<UTextarea name="example" required maxlength="1500" :rows="4"
+      <label class="grid gap-2 font-mono text-xs"
+        >{{ t('example')
+        }}<UTextarea
+          size="lg"
+          class="font-serif"
+          name="example"
+          required
+          maxlength="1500"
+          :rows="4"
       /></label>
-      <label class="grid gap-1"
+      <label class="grid gap-2 font-mono text-xs"
         >{{ t('email')
-        }}<UInput name="email" type="email" autocomplete="email" maxlength="254" required
+        }}<UInput
+          size="lg"
+          class="font-serif"
+          name="email"
+          type="email"
+          autocomplete="email"
+          maxlength="254"
+          required
       /></label>
       <label class="flex items-start gap-2"
         ><input
-          class="mt-1 shrink-0 accent-primary"
+          class="mt-1 size-4 shrink-0 accent-primary"
           type="checkbox"
           name="consent"
           value="yes"
@@ -68,7 +90,8 @@ async function submit(event: SubmitEvent) {
         />{{ t('adoption') }}</label
       >
       <UButton
-        class="justify-self-start"
+        class="justify-self-start font-mono text-xs"
+        size="lg"
         type="submit"
         color="neutral"
         :loading="state === 'pending'"
