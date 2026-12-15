@@ -9,8 +9,10 @@ looks and behaves.
 app/
   pages/            # one file per route; queries content, renders it
   components/       # SiteHeader, SiteFooter, DocHero, DocShell, ViewToggle, RawSourceView, ErrorView
+                      # ManifestoHero, PrincipleIndex, RefundDiagram, PrincipleLab, SubmissionForm
   components/content/   # MDC components usable from Markdown (Rule, diagrams)
   composables/      # useSiteMeta, useManifestoSchema, useGlossarySchema
+  manifesto.ts      # split the parsed home document into the principle index and remaining sections
   site-routes.ts    # the route map, derived once for the router and the prerender list
   site-definition.ts    # CANONICAL_DEFINITION, the one citable definition
   app.config.ts     # Nuxt UI theme: palette + ui.prose reading typography
@@ -34,8 +36,8 @@ before writing your own.
   `ui.*` overrides. The rendered Markdown is themed in `app.config.ts` under `ui.prose`. `main.css`
   is tokens + global base only; never add component classes there. Unavoidable custom CSS goes in
   that component's `<style>` block.
-- **The signature element is `ViewToggle`.** It is the one bold move. Keep everything around it
-  quiet so it stands out. Person view is the default and must work without JavaScript; the toggle is
+- **Home identity.** The 08C mark and Schibsted Grotesk 750 identify the site. The interactive
+  refund diagram illustrates principle 01. Keep `ViewToggle` available for the full text. Person view is the default and must work without JavaScript; the toggle is
   progressive enhancement.
 - **Dark mode is an inversion**, not a separate theme, it only re-points the `--ca-*` tokens under
   `.dark`. Don't add dark-specific component styling.

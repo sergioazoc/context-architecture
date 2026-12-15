@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest'
+import { PAGES } from '../app/site-routes'
 import { read, contentPages } from './repo'
 
 // content/AGENTS.md rule: any change to an English file is mirrored in its Spanish
 // counterpart. This binds that prose claim to a mechanism.
-const PAGES = ['index', 'comparison', 'guide', 'glossary', 'skill']
 const MDC = ['::rule', '::diagram-tree', '::diagram-layers', '::callout']
 const headingCount = (s: string): number => (s.match(/^#{2,3} /gm) ?? []).length
 const usesTag = (s: string, tag: string): boolean => new RegExp(`^${tag}$`, 'm').test(s)

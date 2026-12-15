@@ -40,7 +40,7 @@ The top level screams what the project _is_, not which framework built it:
 
 ```text
 content/            # the manifesto: source of truth, one file per locale
-  en/  es/          # /, /comparison, /guide, /glossary, /skill
+  en/  es/          # /, /comparison, /guide, /glossary, /skill, /adoption
 app/
   pages/            # one file per route; queries content, renders it
   components/       # layout shell, person/agent toggle, MDC blocks (rule, diagrams)
@@ -83,6 +83,22 @@ Static generation, deployed to Cloudflare Workers as static assets:
 pnpm generate     # prerender to .output/public
 pnpm deploy       # generate && wrangler deploy
 ```
+
+## Adoption
+
+The pages are static. Only form submissions use the Worker in `worker/index.js`.
+Run `pnpm cf:preview` to exercise the adoption form with local D1. The Nuxt development
+server alone does not provide the submission endpoint.
+
+The DB binding points to the private D1 database context-architecture-submissions.
+The first valid submission creates the table. Each email is recorded once per
+company. The form does not send mail.
+
+Review submissions privately in the Cloudflare D1 console. For adoption, use
+`SELECT * FROM submissions WHERE kind = 'adoption' ORDER BY received_at DESC`.
+Confirm the listing with the contact, verify the URL and add only the approved
+company name and link to both `content/en/adoption.md` and `content/es/adoption.md`.
+Never commit form data. Delete submissions when review is complete.
 
 ## License
 

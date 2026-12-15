@@ -11,18 +11,16 @@ const switchLocalePath = useSwitchLocalePath()
 const localePath = useLocalePath()
 const route = useRoute()
 
-const availableLocales = computed(() =>
-  locales.value.map(l => (typeof l === 'string' ? { code: l } : l)),
-)
+const availableLocales = computed(() => locales.value.filter((l) => l.code !== locale.value))
 
 // When switching locale on a page anchored to a section (#some-heading), the
 // heading slug differs per language, so the raw hash would land nowhere on the
 // translated page. The pages are kept in heading parity, so we map the anchor by
-// its position in each locale's table of contents. No hash, or no match, falls
-// back to the top of the translated page.
+// its position in each locale's table of contents. Without a hash, i18n keeps
+// the scroll position. An unmatched anchor falls back to the page URL.
 type TocLink = { id: string; children?: TocLink[] }
 const flattenTocIds = (links: TocLink[] = []): string[] =>
-  links.flatMap(l => [l.id, ...flattenTocIds(l.children ?? [])])
+  links.flatMap((l) => [l.id, ...flattenTocIds(l.children ?? [])])
 
 async function onLocaleSwitch(event: MouseEvent, code: typeof locale.value) {
   // Let modified clicks (open in new tab) and the current locale fall through.
@@ -35,7 +33,17 @@ async function onLocaleSwitch(event: MouseEvent, code: typeof locale.value) {
   const base = (switchLocalePath(code) || '').split('#')[0]
   if (!base) return
   if (!route.hash) {
-    await navigateTo(base)
+    // Let i18n keep the offset while translated text reflows. Otherwise the
+    // browser can move the viewport to follow a different line on mobile.
+    const root = document.documentElement
+    root.classList.add('[overflow-anchor:none]')
+    try {
+      await navigateTo(base)
+      await nextTick()
+      await new Promise((resolve) => requestAnimationFrame(resolve))
+    } finally {
+      root.classList.remove('[overflow-anchor:none]')
+    }
     return
   }
 
@@ -61,9 +69,11 @@ async function onLocaleSwitch(event: MouseEvent, code: typeof locale.value) {
 
 // The internal pages, surfaced in the navbar so a reader knows they exist.
 const links = computed<NavigationMenuItem[]>(() => [
+  { label: t('nav.principles'), to: localePath('/') + '#' + t('nav.anchor') },
   { label: t('nav.guide'), to: localePath('/guide') },
   { label: t('nav.comparison'), to: localePath('/comparison') },
   { label: t('nav.glossary'), to: localePath('/glossary') },
+  { label: t('nav.adoption'), to: localePath('/adoption') },
   { label: t('nav.skill'), to: localePath('/skill') },
 ])
 </script>
@@ -73,13 +83,23 @@ const links = computed<NavigationMenuItem[]>(() => [
     <template #left>
       <NuxtLink
         :to="localePath('/')"
-        class="font-mono text-sm font-medium tracking-tight text-highlighted no-underline"
+        class="flex items-center gap-[0.46em] font-display text-[clamp(0.95rem,2vw,1.5rem)] font-[750] tracking-[-0.04em] whitespace-nowrap text-default no-underline"
       >
-        context-architecture<span class="text-muted">.dev</span>
+        <svg
+          viewBox="0 0 100 100"
+          class="size-[1.3em] fill-current text-primary"
+          aria-hidden="true"
+        >
+          <path
+            d="M6 90Q6 27 60 6V32Q30 46 30 76Z M38 90Q38 36 94 23V48Q62 57 62 76Z M70 90Q70 60 94 57V76Z"
+          />
+        </svg>
+        Context Architecture
       </NuxtLink>
     </template>
 
     <UNavigationMenu
+      :aria-label="t('nav.label')"
       :items="links"
       variant="link"
       color="neutral"
@@ -87,13 +107,12 @@ const links = computed<NavigationMenuItem[]>(() => [
     />
 
     <template #right>
-      <ul class="flex items-center gap-2 font-mono text-xs">
+      <ul class="flex items-center font-mono text-xs">
         <li v-for="l in availableLocales" :key="l.code">
           <a
             :href="switchLocalePath(l.code)"
-            :aria-current="l.code === locale ? 'true' : undefined"
-            class="inline-flex min-h-6 min-w-6 items-center justify-center uppercase no-underline transition-colors"
-            :class="l.code === locale ? 'text-highlighted' : 'text-muted hover:text-default'"
+            class="inline-flex min-h-6 min-w-6 items-center justify-center text-muted uppercase no-underline transition-colors hover:text-default"
+            :lang="l.code"
             @click="onLocaleSwitch($event, l.code)"
           >
             {{ l.code }}
@@ -102,6 +121,7 @@ const links = computed<NavigationMenuItem[]>(() => [
       </ul>
 
       <UButton
+        class="hidden xl:inline-flex"
         to="https://github.com/sergioazoc/context-architecture"
         target="_blank"
         rel="noopener"
@@ -118,6 +138,7 @@ const links = computed<NavigationMenuItem[]>(() => [
 
     <template #body>
       <UNavigationMenu
+        :aria-label="t('nav.label')"
         :items="links"
         orientation="vertical"
         variant="link"
@@ -132,7 +153,11 @@ const links = computed<NavigationMenuItem[]>(() => [
 {
   "en": {
     "nav": {
+      "label": "Main navigation",
+      "principles": "Principles",
+      "anchor": "the-principles",
       "guide": "Guide",
+      "adoption": "Adoption",
       "comparison": "Comparison",
       "glossary": "Glossary",
       "skill": "Skill",
@@ -141,7 +166,11 @@ const links = computed<NavigationMenuItem[]>(() => [
   },
   "es": {
     "nav": {
+      "label": "Navegación principal",
+      "principles": "Principios",
+      "anchor": "los-principios",
       "guide": "Guía",
+      "adoption": "Adopción",
       "comparison": "Comparación",
       "glossary": "Glosario",
       "skill": "Skill",

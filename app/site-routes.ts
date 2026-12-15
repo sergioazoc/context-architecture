@@ -6,13 +6,14 @@
 // not hand-kept).
 
 // The content pages, by their file basename under content/<locale>/.
-export const PAGES = ['index', 'comparison', 'guide', 'glossary', 'skill'] as const
+export const PAGES = ['index', 'comparison', 'guide', 'glossary', 'skill', 'adoption'] as const
 
 // The Spanish slug for each page whose URL differs from the English one. index
 // maps to the locale root and skill keeps its English slug, so neither is listed.
 // @nuxtjs/i18n prepends the /es prefix, so these are declared without it.
 export const ES_SLUGS: Record<string, string> = {
   comparison: 'comparacion',
+  adoption: 'adopcion',
   guide: 'guia',
   glossary: 'glosario',
 }
