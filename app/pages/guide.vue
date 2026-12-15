@@ -43,6 +43,8 @@ useManifestoSchema(page)
 <template>
   <div>
     <DocHero
+      kind="guide"
+      :links="toc"
       v-model:view="view"
       :eyebrow="page?.eyebrow"
       :title="page?.title ?? 'Guide'"

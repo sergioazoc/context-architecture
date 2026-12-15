@@ -86,7 +86,7 @@ useManifestoSchema(page)
       :definition="page?.definition"
       :attribution="page?.attribution"
     />
-    <DocShell :toc="toc" :show-toc="view === 'human'">
+    <DocShell home :toc="toc" :show-toc="view === 'human'">
       <ContentRenderer v-if="view === 'human' && page" :value="index?.article ?? page" />
       <RawSourceView v-else :source="raw" />
     </DocShell>

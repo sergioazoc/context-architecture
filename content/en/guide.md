@@ -2,7 +2,7 @@
 title: How to apply Context Architecture
 description: "A hands-on guide to making a repository legible to people and AI agents: structure it so it says what it is, then bind every claim it makes about itself to a mechanism that fails when the claim stops being true. Works from the first commit and on a repo that already grew. A specification by Sergio Azócar."
 eyebrow: Guide
-definition: Context Architecture is applied two ways. On a new repository, you start it legible: the structure says what the system does and every claim is bound to a mechanism from the first commit. On a repository that already grew, you rework it in small steps, never with a big-bang rewrite. Either way, you bind every claim the repo makes about itself to a check that fails when the claim stops being true.
+definition: "Context Architecture is applied two ways. On a new repository, you start it legible: the structure says what the system does and every claim is bound to a mechanism from the first commit. On a repository that already grew, you rework it in small steps, never with a big-bang rewrite. Either way, you bind every claim the repo makes about itself to a check that fails when the claim stops being true."
 ---
 
 The [specification](/) says what Context Architecture is and why. This page is the part you do with

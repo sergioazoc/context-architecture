@@ -92,7 +92,11 @@ server alone does not provide the submission endpoint.
 
 The DB binding points to the private D1 database context-architecture-submissions.
 The first valid submission creates the table. Each email is recorded once per
-company. The form does not send mail.
+company. A new row triggers a plain text notification via Cloudflare Email Sending.
+Configure the private recipient with `pnpm exec wrangler secret put ADOPTION_RECIPIENT`.
+For local simulation set ADOPTION_RECIPIENT in an untracked .env file to a test
+address. Duplicate submissions do not trigger mail. If sending fails, the Worker
+logs a generic error and the record remains available for manual review in D1.
 
 Review submissions privately in the Cloudflare D1 console. For adoption, use
 `SELECT * FROM submissions WHERE kind = 'adoption' ORDER BY received_at DESC`.

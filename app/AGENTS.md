@@ -9,7 +9,7 @@ looks and behaves.
 app/
   pages/            # one file per route; queries content, renders it
   components/       # SiteHeader, SiteFooter, DocHero, DocShell, ViewToggle, RawSourceView, ErrorView
-                      # ManifestoHero, PrincipleIndex, RefundDiagram, PrincipleLab, SubmissionForm
+                      # ManifestoHero, PrincipleIndex, RefundDiagram, PrincipleLab, SubmissionForm, DocumentPlate, SiteMark
   components/content/   # MDC components usable from Markdown (Rule, diagrams)
   composables/      # useSiteMeta, useManifestoSchema, useGlossarySchema
   manifesto.ts      # split the parsed home document into the principle index and remaining sections

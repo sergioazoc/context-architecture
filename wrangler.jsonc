@@ -15,6 +15,9 @@
       "database_id": "af4c400f-4420-4704-bc21-5e92ad67c5a0",
     },
   ],
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["adopcion@mail.context-architecture.dev"] },
+  ],
   "ratelimits": [
     { "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } },
   ],

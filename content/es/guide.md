@@ -2,7 +2,7 @@
 title: Cómo aplicar Context Architecture
 description: "Una guía práctica para dejar un repositorio legible para personas y agentes de IA: estructúralo para que diga lo que es, y luego ata cada afirmación que hace sobre sí mismo a un mecanismo que falla cuando esa afirmación deja de ser verdad. Sirve desde el primer commit y en un repo que ya creció. Una especificación de Sergio Azócar."
 eyebrow: Guía
-definition: Context Architecture se aplica de dos formas. En un repositorio nuevo, lo arrancas legible: la estructura dice qué hace el sistema y cada afirmación queda atada a un mecanismo desde el primer commit. En un repositorio que ya creció, lo reordenas de a poco, nunca con una reescritura de golpe. En ambos casos, atas cada afirmación que el repo hace sobre sí mismo a un check que falla cuando esa afirmación deja de ser verdad.
+definition: "Context Architecture se aplica de dos formas. En un repositorio nuevo, lo arrancas legible: la estructura dice qué hace el sistema y cada afirmación queda atada a un mecanismo desde el primer commit. En un repositorio que ya creció, lo reordenas de a poco, nunca con una reescritura de golpe. En ambos casos, atas cada afirmación que el repo hace sobre sí mismo a un check que falla cuando esa afirmación deja de ser verdad."
 ---
 
 La [especificación](/es) dice qué es Context Architecture y por qué. Esta página es la parte que
